@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Laptop Viewer</title></head>
+<body>
+    <h2>Laptop Viewer (Receiver)</h2>
+    <h3 id="peer-id" style="color: blue;">Waiting for ID...</h3>
+    <!-- This video tag displays the phone's live camera -->
+    <video id="remoteVideo" autoplay playsinline style="width: 100%; max-width: 600px; border: 2px solid black; background: #000;"></video>
+
+    <script src="unpkg.com"></script>
+    <script>
+        const peer = new Peer(); // Creates a new peer instance
+        
+        // Show the ID once generated
+        peer.on('open', (id) => {
+            document.getElementById('peer-id').innerText = "Your Laptop ID: " + id;
+        });
+
+        // Listen for incoming calls from the phone
+        peer.on('call', (call) => {
+            call.answer(); // Answer the call (no need to send laptop camera back)
+            call.on('stream', (remoteStream) => {
+                // Attach the phone's stream to the laptop's video element
+                document.getElementById('remoteVideo').srcObject = remoteStream;
+            });
+        });
+    </script>
+</body>
+</html>
